@@ -28,7 +28,6 @@ cp -rf ../build/dokka/html/* "$version"/
 cp -rf ../plugin/build/dokka/html/* "$version"/
 cp -rf ../src/main/uml/api_*.svg "$version"/
 cp -rf ../docs/uml/api_*.svg "$version"/
-cp -rf ../docs/uml/class-diagram.svg "$version"/
 
 # Find the latest stable version (first non-SNAPSHOT)
 latest_stable=$(ls -d [0-9]*/ | grep -v SNAPSHOT | cut -f1 -d'/' | sort -Vr | head -n1)
@@ -51,10 +50,6 @@ sorted_dirs=$(ls -d [0-9]*/ | cut -f1 -d'/' | sort -Vr)
 # One column, and the version number is itself the link. There is exactly one document per
 # version, so a second column would carry the same label on every row -- which also made every
 # link of the page announce the same thing to a screen reader.
-#
-# Class diagrams are deliberately NOT linked from this page: they are published next to the
-# documentation but reached only from its home page, so that each diagram is read in the context
-# of the API it illustrates.
 #
 # Keep one version per line, and keep "(<version>)" in the link target: the central publication
 # script retires an obsolete patch by deleting the line that mentions it.
